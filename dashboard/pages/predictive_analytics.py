@@ -101,6 +101,7 @@ with right:
         line_dash="dash",
         line_color=PALETTE["accent_slate"],
         annotation_text=f"Baseline ({eval_report['test_positive_rate']:.3f})",
+        annotation_position="top left",
     )
     fig_pr.update_xaxes(title_text="Recall")
     fig_pr.update_yaxes(title_text="Precision")

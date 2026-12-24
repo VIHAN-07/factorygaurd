@@ -15,18 +15,23 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from src.config import load_config, mask_database_url
 from src.database import create_db_engine, init_database_schema, verify_connection
+from src.services.bootstrap import bootstrap_sqlite_if_empty
 from src.services.dashboard_service import DashboardService
 
 
 def get_dashboard_service() -> tuple[Optional[DashboardService], str, Optional[str]]:
     """Build (or reuse) a cached DB-backed DashboardService without leaking credentials."""
     cfg = load_config()
-    safe_url = mask_database_url(cfg.database.build_url())
+    db_url = cfg.database.build_url()
+    safe_url = mask_database_url(db_url)
     try:
-        engine = _get_cached_engine(cfg.database.build_url())
+        engine = _get_cached_engine(db_url)
         if not verify_connection(engine):
             return None, safe_url, "Database connectivity check failed. Confirm server status or switch to SQLite."
         init_database_schema(engine)
+        if engine.dialect.name == "sqlite":
+            with st.spinner("Checking FactoryGuard database (one-time bootstrap runs on fresh cloud deploys)..."):
+                _ensure_sqlite_bootstrapped(db_url)
         return DashboardService(engine=engine, config=cfg), safe_url, None
     except Exception as exc:
         return None, safe_url, f"Unable to connect to database: {exc}"
@@ -35,6 +40,13 @@ def get_dashboard_service() -> tuple[Optional[DashboardService], str, Optional[s
 @st.cache_resource(show_spinner=False)
 def _get_cached_engine(database_url: str):
     return create_db_engine(database_url=database_url)
+
+
+@st.cache_resource(show_spinner=False)
+def _ensure_sqlite_bootstrapped(database_url: str) -> bool:
+    cfg = load_config()
+    engine = _get_cached_engine(database_url)
+    return bootstrap_sqlite_if_empty(engine, config=cfg)
 
 
 def render_kpi_card(
