@@ -1,0 +1,60 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment & secrets
+.env
+*.pem
+*.key
+
+# Local databases
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite3
+data/factoryguard.db*
+
+# Logs & temporary files
+logs/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Generated runtime data copies (keep directory placeholders)
+data/raw/*.csv
+data/processed/*.csv
+data/processed/*.parquet
+data/quarantine/*.csv
+data/quarantine/*.json
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/quarantine/.gitkeep
+
+# Local scratch & editor folders
+.vscode/
+.idea/
+
+# Note: Keep models/, reports/, sql/, and source code tracked for portfolio reproducibility.
+# Uncomment the lines below if model binaries exceed repository size limits:
+# models/*.joblib

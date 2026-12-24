@@ -1,0 +1,1106 @@
+{
+  "executed_at_utc": "2026-12-23T20:20:10.328194+00:00",
+  "dialect": "sqlite",
+  "query_count": 18,
+  "queries": {
+    "01_total_observations": {
+      "title": "Total observations processed (official vs simulated)",
+      "row_count": 1,
+      "columns": [
+        "total_observations",
+        "official_dataset_rows",
+        "simulated_batch_rows",
+        "labelled_rows",
+        "unlabelled_rows"
+      ],
+      "preview": [
+        {
+          "total_observations": 10021,
+          "official_dataset_rows": 10000,
+          "simulated_batch_rows": 21,
+          "labelled_rows": 10000,
+          "unlabelled_rows": 21
+        }
+      ]
+    },
+    "02_historical_failure_rate": {
+      "title": "Historical machine-failure rate across labelled observations",
+      "row_count": 1,
+      "columns": [
+        "labelled_observations",
+        "total_failures",
+        "non_failures",
+        "failure_rate_pct"
+      ],
+      "preview": [
+        {
+          "labelled_observations": 10000,
+          "total_failures": 339,
+          "non_failures": 9661,
+          "failure_rate_pct": 3.39
+        }
+      ]
+    },
+    "03_failure_rate_by_product_type": {
+      "title": "Failure rate and ranking by product quality variant",
+      "row_count": 3,
+      "columns": [
+        "product_type",
+        "observations",
+        "failures",
+        "failure_rate_pct",
+        "failure_rate_rank"
+      ],
+      "preview": [
+        {
+          "product_type": "L",
+          "observations": 6000,
+          "failures": 235,
+          "failure_rate_pct": 3.917,
+          "failure_rate_rank": 1
+        },
+        {
+          "product_type": "M",
+          "observations": 2997,
+          "failures": 83,
+          "failure_rate_pct": 2.769,
+          "failure_rate_rank": 2
+        },
+        {
+          "product_type": "H",
+          "observations": 1003,
+          "failures": 21,
+          "failure_rate_pct": 2.094,
+          "failure_rate_rank": 3
+        }
+      ]
+    },
+    "04_avg_temperature_by_failure": {
+      "title": "Average air, process, and delta temperature by failure outcome",
+      "row_count": 3,
+      "columns": [
+        "outcome_label",
+        "observations",
+        "avg_air_temp_k",
+        "avg_process_temp_k",
+        "avg_temp_diff_k",
+        "min_temp_diff_k",
+        "max_temp_diff_k"
+      ],
+      "preview": [
+        {
+          "outcome_label": "Failure",
+          "observations": 339,
+          "avg_air_temp_k": 300.89,
+          "avg_process_temp_k": 310.29,
+          "avg_temp_diff_k": 9.4,
+          "min_temp_diff_k": 7.6,
+          "max_temp_diff_k": 12.0
+        },
+        {
+          "outcome_label": "No Failure",
+          "observations": 9661,
+          "avg_air_temp_k": 299.97,
+          "avg_process_temp_k": 310.0,
+          "avg_temp_diff_k": 10.02,
+          "min_temp_diff_k": 7.6,
+          "max_temp_diff_k": 12.1
+        },
+        {
+          "outcome_label": "Unlabelled",
+          "observations": 21,
+          "avg_air_temp_k": 300.41,
+          "avg_process_temp_k": 309.98,
+          "avg_temp_diff_k": 9.57,
+          "min_temp_diff_k": 7.1,
+          "max_temp_diff_k": 10.7
+        }
+      ]
+    },
+    "05_avg_torque_by_failure": {
+      "title": "Average torque and mechanical power proxy by failure outcome",
+      "row_count": 3,
+      "columns": [
+        "outcome_label",
+        "observations",
+        "avg_torque_nm",
+        "min_torque_nm",
+        "max_torque_nm",
+        "avg_mechanical_power_w"
+      ],
+      "preview": [
+        {
+          "outcome_label": "Failure",
+          "observations": 339,
+          "avg_torque_nm": 50.17,
+          "min_torque_nm": 3.8,
+          "max_torque_nm": 76.6,
+          "avg_mechanical_power_w": 7282.82
+        },
+        {
+          "outcome_label": "No Failure",
+          "observations": 9661,
+          "avg_torque_nm": 39.63,
+          "min_torque_nm": 12.6,
+          "max_torque_nm": 70.0,
+          "avg_mechanical_power_w": 6244.55
+        },
+        {
+          "outcome_label": "Unlabelled",
+          "observations": 21,
+          "avg_torque_nm": 46.36,
+          "min_torque_nm": 23.4,
+          "max_torque_nm": 88.5,
+          "avg_mechanical_power_w": 7773.68
+        }
+      ]
+    },
+    "06_avg_speed_by_failure": {
+      "title": "Average rotational speed by failure outcome and product type",
+      "row_count": 8,
+      "columns": [
+        "product_type",
+        "outcome_label",
+        "observations",
+        "avg_rpm",
+        "min_rpm",
+        "max_rpm"
+      ],
+      "preview": [
+        {
+          "product_type": "H",
+          "outcome_label": "Failure",
+          "observations": 21,
+          "avg_rpm": 1442.4,
+          "min_rpm": 1271.0,
+          "max_rpm": 2563.0
+        },
+        {
+          "product_type": "H",
+          "outcome_label": "No Failure",
+          "observations": 982,
+          "avg_rpm": 1540.2,
+          "min_rpm": 1212.0,
+          "max_rpm": 2636.0
+        },
+        {
+          "product_type": "L",
+          "outcome_label": "Failure",
+          "observations": 235,
+          "avg_rpm": 1482.4,
+          "min_rpm": 1181.0,
+          "max_rpm": 2886.0
+        },
+        {
+          "product_type": "L",
+          "outcome_label": "No Failure",
+          "observations": 5765,
+          "avg_rpm": 1541.8,
+          "min_rpm": 1192.0,
+          "max_rpm": 2695.0
+        },
+        {
+          "product_type": "L",
+          "outcome_label": "Unlabelled",
+          "observations": 9,
+          "avg_rpm": 1471.9,
+          "min_rpm": 1295.0,
+          "max_rpm": 1631.0
+        },
+        {
+          "product_type": "M",
+          "outcome_label": "Failure",
+          "observations": 83,
+          "avg_rpm": 1550.0,
+          "min_rpm": 1212.0,
+          "max_rpm": 2710.0
+        },
+        {
+          "product_type": "M",
+          "outcome_label": "No Failure",
+          "observations": 2914,
+          "avg_rpm": 1537.2,
+          "min_rpm": 1168.0,
+          "max_rpm": 2456.0
+        },
+        {
+          "product_type": "M",
+          "outcome_label": "Unlabelled",
+          "observations": 12,
+          "avg_rpm": 1615.8,
+          "min_rpm": 1391.0,
+          "max_rpm": 2980.0
+        }
+      ]
+    },
+    "07_tool_wear_distribution": {
+      "title": "Tool-wear bucket distribution and associated failure rate",
+      "row_count": 6,
+      "columns": [
+        "tool_wear_bucket",
+        "observations",
+        "failures",
+        "failure_rate_pct",
+        "avg_torque_nm"
+      ],
+      "preview": [
+        {
+          "tool_wear_bucket": "01: 0-49 min",
+          "observations": 2353,
+          "failures": 52,
+          "failure_rate_pct": 2.21,
+          "avg_torque_nm": 39.79
+        },
+        {
+          "tool_wear_bucket": "02: 50-99 min",
+          "observations": 2274,
+          "failures": 51,
+          "failure_rate_pct": 2.24,
+          "avg_torque_nm": 40.34
+        },
+        {
+          "tool_wear_bucket": "03: 100-149 min",
+          "observations": 2297,
+          "failures": 52,
+          "failure_rate_pct": 2.26,
+          "avg_torque_nm": 39.91
+        },
+        {
+          "tool_wear_bucket": "04: 150-199 min",
+          "observations": 2292,
+          "failures": 61,
+          "failure_rate_pct": 2.66,
+          "avg_torque_nm": 40.0
+        },
+        {
+          "tool_wear_bucket": "05: 200-249 min",
+          "observations": 802,
+          "failures": 121,
+          "failure_rate_pct": 15.09,
+          "avg_torque_nm": 39.83
+        },
+        {
+          "tool_wear_bucket": "06: 250+ min",
+          "observations": 3,
+          "failures": 2,
+          "failure_rate_pct": 66.67,
+          "avg_torque_nm": 63.2
+        }
+      ]
+    },
+    "08_failure_mode_distribution": {
+      "title": "Failure-mode distribution with dense ranking",
+      "row_count": 14,
+      "columns": [
+        "failure_mode",
+        "observations",
+        "share_pct",
+        "frequency_rank"
+      ],
+      "preview": [
+        {
+          "failure_mode": "No Failure",
+          "observations": 9643,
+          "share_pct": 96.228,
+          "frequency_rank": 1
+        },
+        {
+          "failure_mode": "HDF",
+          "observations": 106,
+          "share_pct": 1.058,
+          "frequency_rank": 2
+        },
+        {
+          "failure_mode": "PWF",
+          "observations": 80,
+          "share_pct": 0.798,
+          "frequency_rank": 3
+        },
+        {
+          "failure_mode": "OSF",
+          "observations": 78,
+          "share_pct": 0.778,
+          "frequency_rank": 4
+        },
+        {
+          "failure_mode": "TWF",
+          "observations": 42,
+          "share_pct": 0.419,
+          "frequency_rank": 5
+        },
+        {
+          "failure_mode": "Unlabelled",
+          "observations": 21,
+          "share_pct": 0.21,
+          "frequency_rank": 6
+        },
+        {
+          "failure_mode": "RNF",
+          "observations": 18,
+          "share_pct": 0.18,
+          "frequency_rank": 7
+        },
+        {
+          "failure_mode": "OSF+PWF",
+          "observations": 11,
+          "share_pct": 0.11,
+          "frequency_rank": 8
+        },
+        {
+          "failure_mode": "Unspecified Failure",
+          "observations": 9,
+          "share_pct": 0.09,
+          "frequency_rank": 9
+        },
+        {
+          "failure_mode": "HDF+OSF",
+          "observations": 6,
+          "share_pct": 0.06,
+          "frequency_rank": 10
+        }
+      ]
+    },
+    "09_high_risk_observations": {
+      "title": "Top 20 highest-probability predicted observations (active model)",
+      "row_count": 20,
+      "columns": [
+        "udi",
+        "product_id",
+        "product_type",
+        "rotational_speed_rpm",
+        "torque_nm",
+        "tool_wear_min",
+        "actual_failure",
+        "failure_type",
+        "model_version",
+        "failure_probability",
+        "risk_category",
+        "risk_rank"
+      ],
+      "preview": [
+        {
+          "udi": 4407,
+          "product_id": "L51586",
+          "product_type": "L",
+          "rotational_speed_rpm": 1326.0,
+          "torque_nm": 58.5,
+          "tool_wear_min": 55.0,
+          "actual_failure": 1,
+          "failure_type": "HDF",
+          "model_version": "random_forest_standard_20261223T201711Z",
+          "failure_probability": 0.995,
+          "risk_category": "High Risk",
+          "risk_rank": 1
+        },
+        {
+          "udi": 4502,
+          "product_id": "L51681",
+          "product_type": "L",
+          "rotational_speed_rpm": 1307.0,
+          "torque_nm": 54.0,
+          "tool_wear_min": 86.0,
+          "actual_failure": 1,
+          "failure_type": "HDF",
+          "model_version": "random_forest_standard_20261223T201711Z",
+          "failure_probability": 0.9945,
+          "risk_category": "High Risk",
+          "risk_rank": 2
+        },
+        {
+          "udi": 1497,
+          "product_id": "L48676",
+          "product_type": "L",
+          "rotational_speed_rpm": 1268.0,
+          "torque_nm": 69.4,
+          "tool_wear_min": 189.0,
+          "actual_failure": 1,
+          "failure_type": "OSF+PWF",
+          "model_version": "random_forest_standard_20261223T201711Z",
+          "failure_probability": 0.9929,
+          "risk_category": "High Risk",
+          "risk_rank": 3
+        },
+        {
+          "udi": 51,
+          "product_id": "L47230",
+          "product_type": "L",
+          "rotational_speed_rpm": 2861.0,
+          "torque_nm": 4.6,
+          "tool_wear_min": 143.0,
+          "actual_failure": 1,
+          "failure_type": "PWF",
+          "model_version": "random_forest_standard_20261223T201711Z",
+          "failure_probability": 0.9919,
+          "risk_category": "High Risk",
+          "risk_rank": 4
+        },
+        {
+          "udi": 4496,
+          "product_id": "L51675",
+          "product_type": "L",
+          "rotational_speed_rpm": 1359.0,
+          "torque_nm": 57.2,
+          "tool_wear_min": 67.0,
+          "actual_failure": 1,
+          "failure_type": "HDF",
+          "model_version": "random_forest_standard_20261223T201711Z",
+          "failure_probability": 0.9916,
+          "risk_category": "High Risk",
+          "risk_rank": 5
+        },
+        {
+          "udi": 4418,
+          "product_id": "L51597",
+          "product_type": "L",
+          "rotational_speed_rpm": 1365.0,
+          "torque_nm": 66.8,
+          "tool_wear_min": 80.0,
+          "actual_failure": 1,
+          "failure_type": "HDF+PWF",
+          "model_version": "random_forest_standard_20261223T201711Z",
+          "failure_probability": 0.99,
+          "risk_category": "High Risk",
+          "risk_rank": 6
+        },
+        {
+          "udi": 6933,
+          "product_id": "L54112",
+          "product_type": "L",
+          "rotational_speed_rpm": 1322.0,
+          "torque_nm": 67.2,
+          "tool_wear_min": 18.0,
+          "actual_failure": 1,
+          "failure_type": "PWF",
+          "model_version": "random_forest_standard_20261223T201711Z",
+          "failure_probability": 0.99,
+          "risk_category": "High Risk",
+          "risk_rank": 7
+        },
+        {
+          "udi": 4511,
+          "product_id": "L51690",
+          "product_type": "L",
+          "rotational_speed_rpm": 1346.0,
+          "torque_nm": 62.4,
+          "tool_wear_min": 106.0,
+          "actual_failure": 1,
+          "failure_type": "HDF",
+          "model_version": "random_forest_standard_20261223T201711Z",
+          "failure_probability": 0.9889,
+          "risk_category": "High Risk",
+          "risk_rank": 8
+        },
+        {
+          "udi": 4422,
+          "product_id": "L51601",
+          "product_type": "L",
+          "rotational_speed_rpm": 1325.0,
+          "torque_nm": 62.4,
+          "tool_wear_min": 92.0,
+          "actual_failure": 1,
+          "failure_type": "HDF",
+          "model_version": "random_forest_standard_20261223T201711Z",
+          "failure_probability": 0.9889,
+          "risk_category": "High Risk",
+          "risk_rank": 9
+        },
+        {
+          "udi": 3370,
+          "product_id": "L50549",
+          "product_type": "L",
+          "rotational_speed_rpm": 2760.0,
+          "torque_nm": 8.0,
+          "tool_wear_min": 15.0,
+          "actual_failure": 1,
+          "failure_type": "PWF",
+          "model_version": "random_forest_standard_20261223T201711Z",
+          "failure_probability": 0.9886,
+          "risk_category": "High Risk",
+          "risk_rank": 10
+        }
+      ]
+    },
+    "10_product_variant_comparisons": {
+      "title": "Detailed sensor & failure comparison across L/M/H variants",
+      "row_count": 3,
+      "columns": [
+        "product_type",
+        "observations",
+        "avg_air_temp_k",
+        "avg_process_temp_k",
+        "avg_rpm",
+        "avg_torque_nm",
+        "avg_tool_wear_min",
+        "avg_power_w",
+        "total_failures"
+      ],
+      "preview": [
+        {
+          "product_type": "L",
+          "observations": 6009,
+          "avg_air_temp_k": 300.02,
+          "avg_process_temp_k": 310.01,
+          "avg_rpm": 1539.4,
+          "avg_torque_nm": 40.01,
+          "avg_tool_wear_min": 108.4,
+          "avg_power_w": 6284.1,
+          "total_failures": 235
+        },
+        {
+          "product_type": "M",
+          "observations": 3009,
+          "avg_air_temp_k": 300.03,
+          "avg_process_temp_k": 310.02,
+          "avg_rpm": 1537.9,
+          "avg_torque_nm": 40.04,
+          "avg_tool_wear_min": 107.4,
+          "avg_power_w": 6286.8,
+          "total_failures": 83
+        },
+        {
+          "product_type": "H",
+          "observations": 1003,
+          "avg_air_temp_k": 299.87,
+          "avg_process_temp_k": 309.93,
+          "avg_rpm": 1538.1,
+          "avg_torque_nm": 39.84,
+          "avg_tool_wear_min": 107.4,
+          "avg_power_w": 6263.6,
+          "total_failures": 21
+        }
+      ]
+    },
+    "11_quality_issues_by_batch": {
+      "title": "Data-quality issues aggregated by pipeline batch (LEFT JOIN)",
+      "row_count": 3,
+      "columns": [
+        "run_id",
+        "source",
+        "is_simulated",
+        "status",
+        "quality_score",
+        "total_issues",
+        "critical_issues",
+        "warning_issues",
+        "info_issues"
+      ],
+      "preview": [
+        {
+          "run_id": "run_20261223T201955Z_d086d4ed",
+          "source": "simulated_demo_batch.csv",
+          "is_simulated": 1,
+          "status": "PARTIAL_SUCCESS",
+          "quality_score": 78.85,
+          "total_issues": 7,
+          "critical_issues": 5,
+          "warning_issues": 2,
+          "info_issues": 0
+        },
+        {
+          "run_id": "run_20261223T201546Z_d7b9dc28",
+          "source": "ai4i2020.csv",
+          "is_simulated": 0,
+          "status": "SUCCESS",
+          "quality_score": 100.0,
+          "total_issues": 27,
+          "critical_issues": 0,
+          "warning_issues": 0,
+          "info_issues": 27
+        },
+        {
+          "run_id": "run_20261223T201533Z_6b789c50",
+          "source": "ai4i2020.csv",
+          "is_simulated": 0,
+          "status": "SUCCESS",
+          "quality_score": 100.0,
+          "total_issues": 27,
+          "critical_issues": 0,
+          "warning_issues": 0,
+          "info_issues": 27
+        }
+      ]
+    },
+    "12_pipeline_execution_history": {
+      "title": "Pipeline success and failure history with rejection rate",
+      "row_count": 3,
+      "columns": [
+        "run_id",
+        "source",
+        "mode",
+        "status",
+        "is_simulated",
+        "started_at",
+        "completed_at",
+        "records_received",
+        "records_valid",
+        "records_inserted",
+        "records_rejected",
+        "rejection_rate_pct",
+        "quality_score",
+        "duration_ms"
+      ],
+      "preview": [
+        {
+          "run_id": "run_20261223T201955Z_d086d4ed",
+          "source": "simulated_demo_batch.csv",
+          "mode": "incremental",
+          "status": "PARTIAL_SUCCESS",
+          "is_simulated": 1,
+          "started_at": "2026-12-23 20:19:55.077039",
+          "completed_at": "2026-12-23 20:20:00.300031",
+          "records_received": 26,
+          "records_valid": 21,
+          "records_inserted": 21,
+          "records_rejected": 5,
+          "rejection_rate_pct": 19.23,
+          "quality_score": 78.85,
+          "duration_ms": 5222
+        },
+        {
+          "run_id": "run_20261223T201546Z_d7b9dc28",
+          "source": "ai4i2020.csv",
+          "mode": "incremental",
+          "status": "SUCCESS",
+          "is_simulated": 0,
+          "started_at": "2026-12-23 20:15:46.837451",
+          "completed_at": "2026-12-23 20:15:50.732798",
+          "records_received": 10000,
+          "records_valid": 10000,
+          "records_inserted": 0,
+          "records_rejected": 0,
+          "rejection_rate_pct": 0.0,
+          "quality_score": 100.0,
+          "duration_ms": 3895
+        },
+        {
+          "run_id": "run_20261223T201533Z_6b789c50",
+          "source": "ai4i2020.csv",
+          "mode": "incremental",
+          "status": "SUCCESS",
+          "is_simulated": 0,
+          "started_at": "2026-12-23 20:15:33.594947",
+          "completed_at": "2026-12-23 20:15:38.578952",
+          "records_received": 10000,
+          "records_valid": 10000,
+          "records_inserted": 10000,
+          "records_rejected": 0,
+          "rejection_rate_pct": 0.0,
+          "quality_score": 100.0,
+          "duration_ms": 4984
+        }
+      ]
+    },
+    "13_prediction_distribution": {
+      "title": "Risk-category distribution for active classification model",
+      "row_count": 3,
+      "columns": [
+        "model_version",
+        "risk_category",
+        "observations",
+        "pct_of_model_preds",
+        "avg_failure_probability",
+        "actual_failures_in_tier"
+      ],
+      "preview": [
+        {
+          "model_version": "random_forest_standard_20261223T201711Z",
+          "risk_category": "High Risk",
+          "observations": 296,
+          "pct_of_model_preds": 2.95,
+          "avg_failure_probability": 0.8821,
+          "actual_failures_in_tier": 289
+        },
+        {
+          "model_version": "random_forest_standard_20261223T201711Z",
+          "risk_category": "Medium Risk",
+          "observations": 51,
+          "pct_of_model_preds": 0.51,
+          "avg_failure_probability": 0.3926,
+          "actual_failures_in_tier": 32
+        },
+        {
+          "model_version": "random_forest_standard_20261223T201711Z",
+          "risk_category": "Low Risk",
+          "observations": 9674,
+          "pct_of_model_preds": 96.54,
+          "avg_failure_probability": 0.0065,
+          "actual_failures_in_tier": 18
+        }
+      ]
+    },
+    "14_false_positive_analysis": {
+      "title": "False-positive inspection (predicted failure, actual=0)",
+      "row_count": 4,
+      "columns": [
+        "udi",
+        "product_id",
+        "product_type",
+        "rotational_speed_rpm",
+        "torque_nm",
+        "tool_wear_min",
+        "temp_diff_k",
+        "failure_probability",
+        "risk_category",
+        "quality_status"
+      ],
+      "preview": [
+        {
+          "udi": 3795,
+          "product_id": "M18654",
+          "product_type": "M",
+          "rotational_speed_rpm": 1356.0,
+          "torque_nm": 48.3,
+          "tool_wear_min": 36.0,
+          "temp_diff_k": 8.6,
+          "failure_probability": 0.7562,
+          "risk_category": "High Risk",
+          "quality_status": "VALID"
+        },
+        {
+          "udi": 4232,
+          "product_id": "L51411",
+          "product_type": "L",
+          "rotational_speed_rpm": 1340.0,
+          "torque_nm": 47.8,
+          "tool_wear_min": 54.0,
+          "temp_diff_k": 8.6,
+          "failure_probability": 0.7432,
+          "risk_category": "High Risk",
+          "quality_status": "VALID"
+        },
+        {
+          "udi": 3810,
+          "product_id": "L50989",
+          "product_type": "L",
+          "rotational_speed_rpm": 1350.0,
+          "torque_nm": 56.6,
+          "tool_wear_min": 76.0,
+          "temp_diff_k": 8.6,
+          "failure_probability": 0.6544,
+          "risk_category": "High Risk",
+          "quality_status": "VALID"
+        },
+        {
+          "udi": 5989,
+          "product_id": "H35402",
+          "product_type": "H",
+          "rotational_speed_rpm": 1296.0,
+          "torque_nm": 58.2,
+          "tool_wear_min": 204.0,
+          "temp_diff_k": 10.1,
+          "failure_probability": 0.5774,
+          "risk_category": "High Risk",
+          "quality_status": "VALID"
+        }
+      ]
+    },
+    "15_false_negative_analysis": {
+      "title": "False-negative inspection (predicted no failure, actual=1)",
+      "row_count": 25,
+      "columns": [
+        "udi",
+        "product_id",
+        "product_type",
+        "rotational_speed_rpm",
+        "torque_nm",
+        "tool_wear_min",
+        "temp_diff_k",
+        "failure_type",
+        "failure_probability",
+        "risk_category"
+      ],
+      "preview": [
+        {
+          "udi": 9175,
+          "product_id": "L56354",
+          "product_type": "L",
+          "rotational_speed_rpm": 1871.0,
+          "torque_nm": 25.6,
+          "tool_wear_min": 200.0,
+          "temp_diff_k": 11.1,
+          "failure_type": "TWF",
+          "failure_probability": 0.0001,
+          "risk_category": "Low Risk"
+        },
+        {
+          "udi": 8507,
+          "product_id": "L55686",
+          "product_type": "L",
+          "rotational_speed_rpm": 1710.0,
+          "torque_nm": 27.3,
+          "tool_wear_min": 163.0,
+          "temp_diff_k": 11.2,
+          "failure_type": "Unspecified Failure",
+          "failure_probability": 0.0001,
+          "risk_category": "Low Risk"
+        },
+        {
+          "udi": 1997,
+          "product_id": "M16856",
+          "product_type": "M",
+          "rotational_speed_rpm": 1416.0,
+          "torque_nm": 38.2,
+          "tool_wear_min": 198.0,
+          "temp_diff_k": 9.6,
+          "failure_type": "TWF",
+          "failure_probability": 0.0101,
+          "risk_category": "Low Risk"
+        },
+        {
+          "udi": 7427,
+          "product_id": "M22286",
+          "product_type": "M",
+          "rotational_speed_rpm": 1692.0,
+          "torque_nm": 29.0,
+          "tool_wear_min": 216.0,
+          "temp_diff_k": 11.4,
+          "failure_type": "TWF",
+          "failure_probability": 0.0248,
+          "risk_category": "Low Risk"
+        },
+        {
+          "udi": 7088,
+          "product_id": "L54267",
+          "product_type": "L",
+          "rotational_speed_rpm": 1648.0,
+          "torque_nm": 30.5,
+          "tool_wear_min": 217.0,
+          "temp_diff_k": 9.7,
+          "failure_type": "TWF",
+          "failure_probability": 0.0357,
+          "risk_category": "Low Risk"
+        },
+        {
+          "udi": 2672,
+          "product_id": "M17531",
+          "product_type": "M",
+          "rotational_speed_rpm": 1399.0,
+          "torque_nm": 41.9,
+          "tool_wear_min": 221.0,
+          "temp_diff_k": 9.6,
+          "failure_type": "TWF",
+          "failure_probability": 0.0481,
+          "risk_category": "Low Risk"
+        },
+        {
+          "udi": 7850,
+          "product_id": "M22709",
+          "product_type": "M",
+          "rotational_speed_rpm": 1374.0,
+          "torque_nm": 47.9,
+          "tool_wear_min": 222.0,
+          "temp_diff_k": 11.4,
+          "failure_type": "TWF",
+          "failure_probability": 0.0621,
+          "risk_category": "Low Risk"
+        },
+        {
+          "udi": 2942,
+          "product_id": "M17801",
+          "product_type": "M",
+          "rotational_speed_rpm": 1996.0,
+          "torque_nm": 19.8,
+          "tool_wear_min": 203.0,
+          "temp_diff_k": 8.9,
+          "failure_type": "TWF",
+          "failure_probability": 0.0629,
+          "risk_category": "Low Risk"
+        },
+        {
+          "udi": 3696,
+          "product_id": "L50875",
+          "product_type": "L",
+          "rotational_speed_rpm": 1530.0,
+          "torque_nm": 37.3,
+          "tool_wear_min": 207.0,
+          "temp_diff_k": 9.1,
+          "failure_type": "TWF",
+          "failure_probability": 0.081,
+          "risk_category": "Low Risk"
+        },
+        {
+          "udi": 8691,
+          "product_id": "L55870",
+          "product_type": "L",
+          "rotational_speed_rpm": 1323.0,
+          "torque_nm": 44.4,
+          "tool_wear_min": 207.0,
+          "temp_diff_k": 11.4,
+          "failure_type": "TWF",
+          "failure_probability": 0.0941,
+          "risk_category": "Low Risk"
+        }
+      ]
+    },
+    "16_model_performance_history": {
+      "title": "Registered models and recorded metadata history",
+      "row_count": 2,
+      "columns": [
+        "model_version",
+        "model_name",
+        "algorithm",
+        "model_type",
+        "is_active",
+        "feature_version",
+        "decision_threshold",
+        "training_timestamp",
+        "artifact_location"
+      ],
+      "preview": [
+        {
+          "model_version": "isoforest_20261223T201939Z",
+          "model_name": "FactoryGuard Isolation Forest Anomaly Detector",
+          "algorithm": "IsolationForest",
+          "model_type": "anomaly_detection",
+          "is_active": 1,
+          "feature_version": "v1.0.0",
+          "decision_threshold": 0.035,
+          "training_timestamp": "2026-12-23 20:19:40.798811",
+          "artifact_location": "models\\isolation_forest_latest.joblib"
+        },
+        {
+          "model_version": "random_forest_standard_20261223T201711Z",
+          "model_name": "random_forest_standard",
+          "algorithm": "RandomForestClassifier(n_estimators=300, max_depth=14, class_weight=None)",
+          "model_type": "classification",
+          "is_active": 1,
+          "feature_version": "v1.0.0",
+          "decision_threshold": 0.55,
+          "training_timestamp": "2026-12-23 20:19:09.485089",
+          "artifact_location": "models\\failure_classifier_latest.joblib"
+        }
+      ]
+    },
+    "17_anomaly_vs_failure_crosscheck": {
+      "title": "Unsupervised anomaly flags cross-tabulated with actual failure",
+      "row_count": 6,
+      "columns": [
+        "anomaly_status",
+        "historical_outcome",
+        "observations",
+        "avg_anomaly_risk_idx"
+      ],
+      "preview": [
+        {
+          "anomaly_status": "Anomaly",
+          "historical_outcome": "Confirmed Failure",
+          "observations": 80,
+          "avg_anomaly_risk_idx": 94.96
+        },
+        {
+          "anomaly_status": "Anomaly",
+          "historical_outcome": "No Failure",
+          "observations": 270,
+          "avg_anomaly_risk_idx": 92.11
+        },
+        {
+          "anomaly_status": "Anomaly",
+          "historical_outcome": "Unlabelled",
+          "observations": 3,
+          "avg_anomaly_risk_idx": 100.0
+        },
+        {
+          "anomaly_status": "Normal",
+          "historical_outcome": "Confirmed Failure",
+          "observations": 259,
+          "avg_anomaly_risk_idx": 55.18
+        },
+        {
+          "anomaly_status": "Normal",
+          "historical_outcome": "No Failure",
+          "observations": 9391,
+          "avg_anomaly_risk_idx": 33.44
+        },
+        {
+          "anomaly_status": "Normal",
+          "historical_outcome": "Unlabelled",
+          "observations": 18,
+          "avg_anomaly_risk_idx": 29.58
+        }
+      ]
+    },
+    "18_high_wear_product_types_having": {
+      "title": "Product types with elevated average torque & wear failure count",
+      "row_count": 11,
+      "columns": [
+        "product_type",
+        "failure_type",
+        "occurrence_count",
+        "avg_tool_wear_min",
+        "avg_torque_nm"
+      ],
+      "preview": [
+        {
+          "product_type": "L",
+          "failure_type": "OSF",
+          "occurrence_count": 73,
+          "avg_tool_wear_min": 208.1,
+          "avg_torque_nm": 56.6
+        },
+        {
+          "product_type": "L",
+          "failure_type": "HDF",
+          "occurrence_count": 68,
+          "avg_tool_wear_min": 97.4,
+          "avg_torque_nm": 52.35
+        },
+        {
+          "product_type": "L",
+          "failure_type": "PWF",
+          "occurrence_count": 49,
+          "avg_tool_wear_min": 85.8,
+          "avg_torque_nm": 43.75
+        },
+        {
+          "product_type": "M",
+          "failure_type": "HDF",
+          "occurrence_count": 30,
+          "avg_tool_wear_min": 113.6,
+          "avg_torque_nm": 51.65
+        },
+        {
+          "product_type": "M",
+          "failure_type": "PWF",
+          "occurrence_count": 27,
+          "avg_tool_wear_min": 85.3,
+          "avg_torque_nm": 45.91
+        },
+        {
+          "product_type": "L",
+          "failure_type": "TWF",
+          "occurrence_count": 24,
+          "avg_tool_wear_min": 215.0,
+          "avg_torque_nm": 36.1
+        },
+        {
+          "product_type": "M",
+          "failure_type": "TWF",
+          "occurrence_count": 12,
+          "avg_tool_wear_min": 216.3,
+          "avg_torque_nm": 33.22
+        },
+        {
+          "product_type": "H",
+          "failure_type": "HDF",
+          "occurrence_count": 8,
+          "avg_tool_wear_min": 87.8,
+          "avg_torque_nm": 55.14
+        },
+        {
+          "product_type": "L",
+          "failure_type": "OSF+PWF",
+          "occurrence_count": 8,
+          "avg_tool_wear_min": 190.1,
+          "avg_torque_nm": 67.0
+        },
+        {
+          "product_type": "H",
+          "failure_type": "TWF",
+          "occurrence_count": 6,
+          "avg_tool_wear_min": 220.8,
+          "avg_torque_nm": 41.08
+        }
+      ]
+    }
+  }
+}

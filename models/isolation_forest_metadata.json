@@ -1,0 +1,22 @@
+{
+  "model_version": "isoforest_20261223T201939Z",
+  "model_name": "FactoryGuard Isolation Forest Anomaly Detector",
+  "algorithm": "IsolationForest",
+  "model_type": "anomaly_detection",
+  "feature_version": "v1.0.0",
+  "contamination": 0.035,
+  "training_rows": 10000,
+  "anomalies_detected_in_fit": 350,
+  "anomaly_rate_pct": 3.5,
+  "score_ref_min": -0.031628,
+  "score_ref_max": 0.156476,
+  "overlap_with_historical_failures": {
+    "labelled_rows": 10000,
+    "anomalies_with_failure": 80,
+    "anomalies_without_failure": 270,
+    "failures_not_flagged_anomaly": 259,
+    "note": "Post-hoc descriptive overlap only; Isolation Forest did NOT see failure labels during fitting."
+  },
+  "artifact_location": "models\\isolation_forest_latest.joblib",
+  "trained_at_utc": "2026-12-23T20:19:39.595813+00:00"
+}

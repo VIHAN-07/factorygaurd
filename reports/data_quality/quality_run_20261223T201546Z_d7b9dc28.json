@@ -1,0 +1,48 @@
+{
+  "run_id": "run_20261223T201546Z_d7b9dc28",
+  "source": "ai4i2020.csv",
+  "is_simulated": false,
+  "generated_at_utc": "2026-12-23T20:15:47.859719+00:00",
+  "schema_valid": true,
+  "total_records": 10000,
+  "records_valid": 10000,
+  "records_rejected": 0,
+  "duplicate_udi_count": 0,
+  "duplicate_row_count": 0,
+  "quality_score": 100.0,
+  "scoring_formula": "clamp((valid_records / total_records) * 100 - min(15.0, (warning_count / total_records) * 100 * 0.25), 0, 100)",
+  "component_scores": {
+    "schema_score": 100.0,
+    "completeness_score": 100.0,
+    "uniqueness_score": 100.0,
+    "validity_score": 100.0,
+    "warning_penalty": 0.0
+  },
+  "severity_counts": {
+    "CRITICAL": 0,
+    "WARNING": 0,
+    "INFO": 27
+  },
+  "issues_by_category": {
+    "TARGET_FAILURE_MODE_MISMATCH": 27
+  },
+  "issues_by_column": {
+    "actual_failure": 27
+  },
+  "missing_values_by_column": {
+    "udi": 0,
+    "product_id": 0,
+    "product_type": 0,
+    "air_temperature_k": 0,
+    "process_temperature_k": 0,
+    "rotational_speed_rpm": 0,
+    "torque_nm": 0,
+    "tool_wear_min": 0,
+    "actual_failure": 0,
+    "twf": 0,
+    "hdf": 0,
+    "pwf": 0,
+    "osf": 0,
+    "rnf": 0
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "generated_at_utc": "2026-12-23T20:15:57.206972+00:00",
+  "dataset_note": "UCI AI4I 2020 Predictive Maintenance Dataset (synthetic; non-production).",
+  "row_count": 10000,
+  "column_count": 17,
+  "dtypes": {
+    "observation_id": "int64",
+    "udi": "int64",
+    "product_id": "object",
+    "product_type": "object",
+    "air_temperature_k": "float64",
+    "process_temperature_k": "float64",
+    "rotational_speed_rpm": "float64",
+    "torque_nm": "float64",
+    "tool_wear_min": "float64",
+    "temp_diff_k": "float64",
+    "mechanical_power_w": "float64",
+    "actual_failure": "int64",
+    "failure_type": "object",
+    "batch_id": "object",
+    "quality_status": "object",
+    "is_simulated": "bool",
+    "ingested_at": "datetime64[ns]"
+  },
+  "missing_values": {
+    "observation_id": 0,
+    "udi": 0,
+    "product_id": 0,
+    "product_type": 0,
+    "air_temperature_k": 0,
+    "process_temperature_k": 0,
+    "rotational_speed_rpm": 0,
+    "torque_nm": 0,
+    "tool_wear_min": 0,
+    "temp_diff_k": 0,
+    "mechanical_power_w": 0,
+    "actual_failure": 0,
+    "failure_type": 0,
+    "batch_id": 0,
+    "quality_status": 0,
+    "is_simulated": 0,
+    "ingested_at": 0
+  },
+  "duplicate_rows": 0,
+  "duplicate_udis": 0,
+  "unique_product_ids": 10000,
+  "class_distribution": {
+    "labelled_rows": 10000,
+    "no_failure": 9661,
+    "failure": 339,
+    "failure_rate_pct": 3.39,
+    "imbalance_ratio": 28.5
+  },
+  "failure_modes": {
+    "No Failure": 9643,
+    "HDF": 106,
+    "PWF": 80,
+    "OSF": 78,
+    "TWF": 42,
+    "RNF": 18,
+    "OSF+PWF": 11,
+    "Unspecified Failure": 9,
+    "HDF+OSF": 6,
+    "HDF+PWF": 3,
+    "OSF+TWF": 2,
+    "RNF+TWF": 1,
+    "OSF+PWF+TWF": 1
+  },
+  "failure_rate_by_product_type": {
+    "H": {
+      "count": 1003,
+      "failures": 21,
+      "failure_rate_pct": 2.094
+    },
+    "L": {
+      "count": 6000,
+      "failures": 235,
+      "failure_rate_pct": 3.917
+    },
+    "M": {
+      "count": 2997,
+      "failures": 83,
+      "failure_rate_pct": 2.769
+    }
+  },
+  "sensor_summary": {
+    "air_temperature_k": {
+      "mean": 300.005,
+      "std": 2.0,
+      "min": 295.3,
+      "p25": 298.3,
+      "median": 300.1,
+      "p75": 301.5,
+      "max": 304.5
+    },
+    "process_temperature_k": {
+      "mean": 310.006,
+      "std": 1.484,
+      "min": 305.7,
+      "p25": 308.8,
+      "median": 310.1,
+      "p75": 311.1,
+      "max": 313.8
+    },
+    "rotational_speed_rpm": {
+      "mean": 1538.776,
+      "std": 179.284,
+      "min": 1168.0,
+      "p25": 1423.0,
+      "median": 1503.0,
+      "p75": 1612.0,
+      "max": 2886.0
+    },
+    "torque_nm": {
+      "mean": 39.987,
+      "std": 9.969,
+      "min": 3.8,
+      "p25": 33.2,
+      "median": 40.1,
+      "p75": 46.8,
+      "max": 76.6
+    },
+    "tool_wear_min": {
+      "mean": 107.951,
+      "std": 63.654,
+      "min": 0.0,
+      "p25": 53.0,
+      "median": 108.0,
+      "p75": 162.0,
+      "max": 253.0
+    },
+    "temp_diff_k": {
+      "mean": 10.001,
+      "std": 1.001,
+      "min": 7.6,
+      "p25": 9.3,
+      "median": 9.8,
+      "p75": 11.0,
+      "max": 12.1
+    },
+    "mechanical_power_w": {
+      "mean": 6279.745,
+      "std": 1067.418,
+      "min": 1148.441,
+      "p25": 5561.184,
+      "median": 6271.027,
+      "p75": 7003.003,
+      "max": 10469.923
+    },
+    "overstrain_proxy_min_nm": {
+      "mean": 4314.665,
+      "std": 2826.568,
+      "min": 0.0,
+      "p25": 1963.65,
+      "median": 4012.95,
+      "p75": 6279.0,
+      "max": 16497.0
+    }
+  }
+}
